@@ -1,10 +1,39 @@
-# Assistente Corporativo
+# Assistente Corporativo — RAG com LangGraph
 
-Assistente virtual baseado em **RAG (Retrieval-Augmented Generation)** para responder dúvidas de colaboradores sobre uma política interna fictícia de **viagens corporativas e reembolsos**. O projeto foi desenvolvido para o Desafio 2 do repositório `fast-track-ia-t1`, usando **LangGraph**, banco vetorial local e opção de modelos em nuvem.
+[![CI](https://github.com/marcofpereira-ai/assistente-corporativo/actions/workflows/ci.yml/badge.svg)](https://github.com/marcofpereira-ai/assistente-corporativo/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/Orquestra%C3%A7%C3%A3o-LangGraph-1C3C3C)](https://langchain-ai.github.io/langgraph/)
+[![FAISS](https://img.shields.io/badge/Busca%20vetorial-FAISS-2563EB)](https://github.com/facebookresearch/faiss)
+[![Ollama](https://img.shields.io/badge/LLM-Ollama%20local-111827)](https://ollama.com/)
+[![OpenAI-compatible](https://img.shields.io/badge/LLM-OpenAI--compatible-10A37F)](https://platform.openai.com/docs/api-reference)
+[![Streamlit](https://img.shields.io/badge/Interface-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+> **Assistente RAG com LangGraph** para consulta à política interna fictícia de viagens corporativas e reembolsos. Respostas baseadas exclusivamente nos 15 chunks fornecidos, com fontes verificáveis, recusa segura, tratamento de dados, CLI e interface web.
+>
+> **Projeto:** Desafio 2 — Assistente Corporativo · Fast Track IA T1  
+> **Repositório:** [marcofpereira-ai/assistente-corporativo](https://github.com/marcofpereira-ai/assistente-corporativo)  
+> **Licença:** [MIT](LICENSE)
 
 > **Aviso:** a empresa e a política são fictícias. O conteúdo tem finalidade exclusivamente educacional.
 
-## Destaques
+## 📌 Status da entrega
+
+| Item | Resultado |
+|---|---|
+| Implementação | ✅ RAG, LangGraph, FAISS, CLI, Streamlit e provedor OpenAI-compatible |
+| Testes automatizados | ✅ 46 passando — 44 unitários + 2 de integração |
+| CI | ✅ GitHub Actions |
+| Avaliação automática | ✅ 8/8 recuperação · 3/3 recusas · 11/11 citações válidas |
+| Revisão qualitativa | ℹ️ 7 respostas completas · 4 com ressalva de completude |
+| Base documental | ✅ 15/15 arquivos válidos · 0 duplicatas · 2 alertas registrados |
+| Nuvem externa | ⚠️ Integração validada contra endpoint local compatível; sem chave externa configurada |
+
+As evidências estão em [docs/testes-e-avaliacao.md](docs/testes-e-avaliacao.md) e o diagnóstico da base em [docs/diagnostico-base.md](docs/diagnostico-base.md).
+
+![Interface web do assistente](docs/images/interface.png)
+
+## ✨ Destaques
 
 - **RAG completo:** indexação, busca semântica, recuperação Top-K, geração e validação.
 - **LangGraph:** fluxo explícito `retrieve → generate → validate`, com estado compartilhado e fallback seguro.
@@ -15,7 +44,7 @@ Assistente virtual baseado em **RAG (Retrieval-Augmented Generation)** para resp
 - **Avaliação reproduzível:** 9 perguntas do desafio + 2 controles negativos, com evidências de chunks, respostas, fontes e métricas.
 - **CI:** lint e testes unitários no GitHub Actions.
 
-## Resumo do desafio
+## 🎯 Resumo do desafio
 
 O desafio fornece 15 trechos já segmentados de uma política interna. Não é necessário fazer novo chunking e o conteúdo deve ser utilizado como fornecido. A solução precisa:
 
@@ -29,7 +58,7 @@ O desafio fornece 15 trechos já segmentados de uma política interna. Não é n
 
 Todos esses pontos estão implementados. Este README explica o entendimento do problema, arquitetura, escolhas, execução e limitações; o detalhamento técnico está em [docs/arquitetura-e-decisoes.md](docs/arquitetura-e-decisoes.md).
 
-## Entendimento do problema
+## 🧠 Entendimento do problema
 
 **O que é RAG e por que se aplica?** RAG combina recuperação de informação com geração por LLM. A pergunta é transformada em vetor, os chunks mais similares são recuperados de uma base externa e esses trechos são enviados ao modelo como contexto. Assim, o LLM sintetiza informação documentada em vez de depender de sua memória.
 
@@ -46,7 +75,7 @@ Todos esses pontos estão implementados. Este README explica o entendimento do p
 
 **Limitações da base:** ela é fictícia, fixa, tem apenas 15 chunks e não trata de todos os assuntos possíveis. Perguntas ambíguas, cálculos, datas e termos subjetivos dependem da interpretação do modelo. A ausência de resposta deve ser respondida com o fallback, nunca com conhecimento externo. O sistema não tem memória de conversa no MVP.
 
-## Arquitetura
+## 🏗️ Arquitetura
 
 ```mermaid
 flowchart LR
@@ -94,7 +123,7 @@ O estado compartilhado (`RAGState`) contém `question`, `top_k`, `retrieved`, `d
 
 O limite mínimo de similaridade (`MIN_SIMILARITY`) é opcional e começa desabilitado. Mesmo sem ele, a resposta só é aceita com fonte válida. O Top-K padrão é 5 e pode ser alterado por ambiente, CLI ou interface web.
 
-## Tratamento da base documental
+## 🧹 Tratamento da base documental
 
 A base foi auditada antes da indexação. O relatório completo está em [docs/diagnostico-base.md](docs/diagnostico-base.md). Resultado resumido:
 
@@ -121,7 +150,7 @@ A base foi auditada antes da indexação. O relatório completo está em [docs/d
 
 O texto original permanece imutável em `chunks/` e no manifesto. A normalização não reescreve conteúdo semântico. A camada está em [documents.py](src/assistente_corporativo/documents.py) e é coberta por testes.
 
-## Escolhas técnicas
+## 🛠️ Escolhas técnicas
 
 | Área | Escolha | Justificativa |
 |---|---|---|
@@ -136,15 +165,13 @@ O texto original permanece imutável em `chunks/` e no manifesto. A normalizaç�
 
 Mais alternativas e trade-offs estão em [docs/arquitetura-e-decisoes.md](docs/arquitetura-e-decisoes.md).
 
-## Interface web
+## 🖥️ Interface web
 
 ```bash
 uv run streamlit run app.py
 ```
 
 Abra a URL exibida no terminal. A interface oferece:
-
-![Interface web do assistente](docs/interface.png)
 
 - conversa com o assistente e histórico da sessão;
 - controle de Top-K;
@@ -156,7 +183,7 @@ Abra a URL exibida no terminal. A interface oferece:
 
 Se o índice ainda não existir, a própria interface permite criá-lo. O histórico não é persistido entre sessões e cada pergunta é avaliada isoladamente.
 
-## Provedores: local e nuvem
+## ☁️ Provedores: local e nuvem
 
 As configurações estão em [.env.example](.env.example). Copie para `.env` e ajuste:
 
@@ -211,7 +238,7 @@ As chaves são lidas do ambiente/.env e não são gravadas no índice, nos relat
 
 > **Estado do teste em nuvem:** o caminho `openai` foi exercitado de ponta a ponta contra o endpoint `/v1` local do Ollama, tanto para geração quanto para embeddings. Isso valida a integração compatível com OpenAI sem usar a internet. Uma chamada real a um provedor externo depende de chave e de um modelo disponível na conta e não foi executada neste ambiente.
 
-## Instalação e execução
+## 🚀 Instalação e execução
 
 ### Pré-requisitos
 
@@ -227,6 +254,8 @@ git clone https://github.com/marcofpereira-ai/assistente-corporativo.git
 cd assistente-corporativo
 uv sync
 ```
+
+O `uv` é o gerenciador principal. Para ambientes que usam `pip`, o repositório também inclui um `requirements.txt` gerado a partir do lockfile.
 
 Para o modo local, baixe os modelos:
 
@@ -272,7 +301,7 @@ O comando executa as 11 perguntas de `evaluation/golden_set.json`, grava `evalua
 uv run assistente evaluate --output docs/testes-nuvem.md --json-output evaluation/results/cloud.json
 ```
 
-## Resultados da avaliação
+## 📊 Resultados da avaliação
 
 A execução registrada em [docs/testes-e-avaliacao.md](docs/testes-e-avaliacao.md) obteve:
 
@@ -292,7 +321,7 @@ Na revisão qualitativa, 7 respostas foram aprovadas e 4 foram aprovadas com res
 
 As 11 perguntas incluem os 9 exemplos do desafio e dois controles negativos: prazo para férias e auxílio para trabalho remoto. Os casos estão em [evaluation/golden_set.json](evaluation/golden_set.json).
 
-## Testes
+## 🧪 Testes
 
 ```bash
 uv run pytest tests/unit -q
@@ -306,7 +335,7 @@ uv run ruff check src app.py tests
 
 A suíte local completa passou com 46 testes, incluindo as duas integrações com Ollama. Os 44 testes unitários também foram executados em Python 3.11.6 em um ambiente separado.
 
-## Estrutura do projeto
+## 📂 Estrutura do projeto
 
 ```text
 assistente-corporativo/
@@ -317,10 +346,12 @@ assistente-corporativo/
 │   ├── qualitative_review.json
 │   └── results/latest.json
 ├── docs/
+│   ├── images/interface.png
 │   ├── diagnostico-base.md
 │   ├── arquitetura-e-decisoes.md
 │   ├── testes-e-avaliacao.md
-│   ├── interface.png
+│   ├── RELATORIO_EXECUTIVO.md
+│   ├── GITHUB_ABOUT.md
 │   └── plans/
 ├── src/assistente_corporativo/
 │   ├── documents.py              # tratamento e qualidade da base
@@ -339,13 +370,19 @@ assistente-corporativo/
 ├── tests/integration/
 ├── .env.example
 ├── .github/workflows/ci.yml
+├── LICENSE
 ├── pyproject.toml
+├── requirements.txt
 └── uv.lock
 ```
 
 `artifacts/` é gerado pela indexação e não é versionado. `evaluation/results/latest.json` e o relatório em `docs/` são mantidos como evidência reproduzível.
 
-## Limitações e próximos passos
+## 🤖 Uso de IA
+
+O desenvolvimento foi conduzido com apoio de agente de IA, com requisitos, decisões e limitações registrados em `docs/`. A entrega foi validada por execução local dos modelos, testes automatizados, avaliação reproduzível e revisão qualitativa registrada. Nenhum dado pessoal real foi utilizado.
+
+## 🧭 Limitações e próximos passos
 
 Limitações atuais:
 
@@ -364,10 +401,21 @@ Sugestões de evolução, em ordem de valor:
 4. **Docker/deploy:** com embeddings em nuvem, autenticação e gestão de segredos.
 5. **Atualização versionada da política:** com data de vigência e diff de chunks.
 
-## Documentação relacionada
+## 📚 Documentação relacionada
 
+- [Relatório executivo da entrega](docs/RELATORIO_EXECUTIVO.md)
 - [Diagnóstico e tratamento da base](docs/diagnostico-base.md)
 - [Arquitetura e decisões técnicas](docs/arquitetura-e-decisoes.md)
 - [Evidências de teste e avaliação](docs/testes-e-avaliacao.md)
+- [Configuração de About e topics do GitHub](docs/GITHUB_ABOUT.md)
 - [Plano inicial de projeto](docs/plans/2026-12-31-assistente-corporativo.md)
 - [Instruções originais do desafio](https://github.com/LucasKiraly/fast-track-ia-t1/tree/main/desafios/assistente-corporativo)
+
+## 👤 Autor
+
+**Marco Pereira** — [github.com/marcofpereira-ai](https://github.com/marcofpereira-ai)  
+Projeto educacional desenvolvido para o Desafio 2 do Fast Track IA T1.
+
+## 📄 Licença
+
+Distribuído sob a licença **MIT**. Consulte [LICENSE](LICENSE).
