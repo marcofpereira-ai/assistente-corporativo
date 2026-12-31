@@ -339,6 +339,7 @@ A suíte local completa passou com 46 testes, incluindo as duas integrações co
 
 ```text
 assistente-corporativo/
+├── AGENTS.md                     # regras de engenharia para agentes de IA
 ├── app.py
 ├── chunks/                       # 15 arquivos originais
 ├── evaluation/
@@ -408,6 +409,7 @@ Sugestões de evolução, em ordem de valor:
 - [Arquitetura e decisões técnicas](docs/arquitetura-e-decisoes.md)
 - [Evidências de teste e avaliação](docs/testes-e-avaliacao.md)
 - [Configuração de About e topics do GitHub](docs/GITHUB_ABOUT.md)
+- [Regras de engenharia para agentes de IA](AGENTS.md)
 - [Plano inicial de projeto](docs/plans/2026-12-31-assistente-corporativo.md)
 - [Instruções originais do desafio](https://github.com/LucasKiraly/fast-track-ia-t1/tree/main/desafios/assistente-corporativo)
 
