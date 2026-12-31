@@ -36,12 +36,12 @@ gh repo edit marcofpereira-ai/assistente-corporativo \
 
 ## ✅ Checklist de apresentação
 
-- [ ] Descrição e topics preenchidos no About.
-- [ ] Workflow **CI** com badge verde no README.
+- [x] Descrição e topics preenchidos no About.
+- [x] Workflow **CI** com badge verde no README.
 - [ ] Social preview configurado com `docs/images/social-preview.png` (1280 × 640).
 - [ ] Branch `main` protegida com exigência de CI verde.
-- [ ] Nenhum segredo ou arquivo `.env` versionado.
-- [ ] Repositório público com licença MIT.
+- [x] Nenhum segredo ou arquivo `.env` versionado.
+- [x] Repositório público com licença MIT.
 
 ## 🔗 Links úteis
 
