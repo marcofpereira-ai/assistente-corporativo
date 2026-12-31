@@ -1,0 +1,51 @@
+{
+  "reviewed_at": "2026-12-31",
+  "reviewer": "Revisão técnica assistida por agente de IA, não uma revisão humana independente.",
+  "notes": "Revisão técnica assistida por agente de IA, não uma revisão humana independente. As 11 respostas foram confrontadas com os chunks recuperados e com as respostas de referência do desafio. Não foi identificada afirmação contrária à política. Sete respostas foram consideradas completas; quatro foram consideradas corretas, porém com ressalvas de completude. A execução automática obteve 8/8 de recuperação dos chunks esperados, 3/3 de recusa correta e 11/11 de citações válidas. As ressalvas reforçam a recomendação de adicionar, em uma evolução, um nó de verificação de completude/fidelidade.",
+  "cases": {
+    "q01": {
+      "status": "aprovado",
+      "comment": "Limite de R$ 120,00 por dia, cobertura das refeições e exclusão de bebidas alcoólicas."
+    },
+    "q02": {
+      "status": "aprovado",
+      "comment": "Informa 5 dias úteis e converte corretamente o prazo para a segunda-feira seguinte, a partir do retorno na segunda."
+    },
+    "q03": {
+      "status": "aprovado com ressalva",
+      "comment": "Limites, abrangência das refeições e bebidas alcoólicas estão corretos. Não explicita que despesas de hospedagem acima do limite exigem autorização prévia da diretoria; a condição está no chunk 005, exibido como fonte."
+    },
+    "q04": {
+      "status": "aprovado com ressalva",
+      "comment": "Responde corretamente que a executiva não é permitida salvo autorização excepcional e formal. Não menciona a preferência pela classe econômica, regra geral do chunk 004."
+    },
+    "q05": {
+      "status": "aprovado com ressalva",
+      "comment": "Cálculo de 70% de R$ 4.000,00 = R$ 2.800,00 correto. Não menciona que o adiantamento está sujeito à aprovação do gestor imediato, condição presente no chunk 012."
+    },
+    "q06": {
+      "status": "aprovado",
+      "comment": "Diferença de R$ 600,00, prazo de 5 dias úteis e transferência para a conta indicada pelo setor financeiro."
+    },
+    "q07": {
+      "status": "aprovado",
+      "comment": "Recusa correta; a base não trata de acompanhantes."
+    },
+    "q08": {
+      "status": "aprovado",
+      "comment": "Exceção de antecedência, justificativa formal, aprovação do gestor e permanência das demais regras."
+    },
+    "q09": {
+      "status": "aprovado com ressalva",
+      "comment": "Informa corretamente 10 dias úteis para análise e 5 dias úteis para pagamento após aprovação. Não soma explicitamente o total de até 15 dias úteis, embora os dois prazos estejam corretos."
+    },
+    "q10": {
+      "status": "aprovado",
+      "comment": "Recusa correta; a política não trata de férias."
+    },
+    "q11": {
+      "status": "aprovado",
+      "comment": "Recusa correta; a política não trata de auxílio para trabalho remoto."
+    }
+  }
+}
