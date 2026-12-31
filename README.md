@@ -347,7 +347,9 @@ assistente-corporativo/
 │   ├── qualitative_review.json
 │   └── results/latest.json
 ├── docs/
-│   ├── images/interface.png
+│   ├── images/
+│   │   ├── interface.png
+│   │   └── social-preview.png
 │   ├── diagnostico-base.md
 │   ├── arquitetura-e-decisoes.md
 │   ├── testes-e-avaliacao.md

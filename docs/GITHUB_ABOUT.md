@@ -38,7 +38,7 @@ gh repo edit marcofpereira-ai/assistente-corporativo \
 
 - [ ] Descrição e topics preenchidos no About.
 - [ ] Workflow **CI** com badge verde no README.
-- [ ] Social preview configurado com uma captura da interface ou da arquitetura.
+- [ ] Social preview configurado com `docs/images/social-preview.png` (1280 × 640).
 - [ ] Branch `main` protegida com exigência de CI verde.
 - [ ] Nenhum segredo ou arquivo `.env` versionado.
 - [ ] Repositório público com licença MIT.
@@ -50,4 +50,3 @@ gh repo edit marcofpereira-ai/assistente-corporativo \
 - **Relatório de avaliação:** `docs/testes-e-avaliacao.md`
 - **Diagnóstico da base:** `docs/diagnostico-base.md`
 - **Relatório executivo:** `docs/RELATORIO_EXECUTIVO.md`
-
